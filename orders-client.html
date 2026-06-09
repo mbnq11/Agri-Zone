@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Orders</title>
+    <link rel="stylesheet" href="css/orders.css" />
+</head>
+<body class="client-page">
+    <header class="main-header">
+        <div class="header-content">
+            <div class="logo-container">
+                <img src="images/logo.png" alt="AgriZone Logo" class="logo">
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <a href="client.html">Home</a>
+                    <a href="cart.html">Cart</a>
+                    <a href="messages-client.html">Contact Farmers</a>
+                    <a href="my_account.html">My Account</a>
+                    <a href="about-2.html">About</a>
+                    <a href="logout.php" id="logout">Logout</a>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <h1>My Orders</h1>
+    <div class="orders-container">
+        <ul id="orders-list">
+        </ul>
+    </div>
+
+    <script>
+        // جلب الطلبات من الخادم
+        fetch('get_orders.php')
+            .then(response => response.json())
+            .then(data => {
+                let ordersList = document.getElementById('orders-list');
+                if (data.success) {
+                    let table = document.createElement('table');
+                    let headerRow = table.insertRow(0);
+                    let headerCell = headerRow.insertCell(0);
+                    headerCell.textContent = "Order ID";
+
+                    data.orders.forEach(order => {
+                        let row = table.insertRow();
+                        let cell = row.insertCell(0);
+                        cell.innerHTML = `<a href="order_details.php?order_id=${order.order_id}">Order ${order.order_id}</a>`;
+                    });
+
+                    ordersList.appendChild(table);
+                } else {
+                    ordersList.innerHTML = `<p>${data.message}</p>`;
+                }
+            });
+    </script>
+</body>
+</html>

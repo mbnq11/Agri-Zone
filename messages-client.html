@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Contact Farmers - AgriZone</title>
+    <link rel="stylesheet" href="css/client+farmer.css" />
+</head>
+<body class="client-page">
+    <header class="main-header">
+        <div class="header-content">
+            <div class="logo-container">
+                <img src="images/logo.png" alt="AgriZone Logo" class="logo" />
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <a href="client.html">Home</a>
+                    <a href="cart.html">Cart</a>
+                    <a href="my_account.html">My Account</a>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="messages-page">
+        <section class="farmer-list">
+            <h2>Available Farmers</h2>
+            <div id="farmers-container">
+                <p>Loading farmers...</p>
+            </div>
+        </section>
+    </main>
+
+    <section class="email-links">
+        <h3>Quick Email Access:</h3>
+        <ul>
+            <li><a href="https://mail.google.com/">Gmail</a></li>
+            <li><a href="https://outlook.live.com/">Outlook (Hotmail)</a></li>
+            <li><a href="https://mail.yahoo.com/">Yahoo Mail</a></li>
+            <li><a href="https://mail.aol.com/">Aol Mail</a></li>
+        </ul>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 AgriZone. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            fetch('get_farmers.php')
+                .then(response => response.json())
+                .then(data => {
+                    const farmersContainer = document.getElementById('farmers-container');
+                    farmersContainer.innerHTML = '';
+                    if (data.success && data.farmers.length > 0) {
+                        data.farmers.forEach(farmer => {
+                            const farmerDiv = document.createElement('div');
+                            farmerDiv.classList.add('farmer-item');
+                            farmerDiv.innerHTML = `
+                                <h3>${farmer.username}</h3>
+                                <p>Email: ${farmer.email}</p>
+                            `;
+                            farmersContainer.appendChild(farmerDiv);
+                        });
+                    } else {
+                        farmersContainer.innerHTML = '<p>No farmers available.</p>';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error loading farmers:', error);
+                    document.getElementById('farmers-container').innerHTML = '<p>Error loading farmers.</p>';
+                });
+        });
+    </script>
+</body>
+</html>

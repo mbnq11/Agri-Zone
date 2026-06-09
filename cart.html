@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Cart</title>
+    <link rel="stylesheet" href="css/client+farmer.css">
+</head>
+<body class="client-page">
+    <header class="main-header">
+        <div class="header-content">
+            <div class="logo-container">
+                <img src="images/logo.png" alt="AgriZone Logo" class="logo">
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <a href="client.html">Home</a>
+                    <a href="messages-client.html">Contact Farmers</a>
+                    <a href="about.html">About</a>
+                    <a href="orders-client.html">My Orders</a>
+                    <a href="my_account.html">My Account</a>
+                    
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main class="cart-container">
+        <section id="cart-items-section">
+            <h2>Shopping Cart</h2>
+            <div id="cart-items">
+                </div>
+            <p id="cart-total">Total: SAR 0.00</p>
+        </section>
+        <section id="order-confirmation-section">
+            <h2>Confirm Order</h2>
+            <div id="order-confirmation">
+                </div>
+            <button onclick="checkout()">Confirm Order</button>
+        </section>
+    </main>
+    <h3>"Our project's payment system is designed exclusively to receive direct payments from bank accounts, in order to minimize fraud risks and comply with security standards. Consequently, fraudulent payment transactions are not possible. Therefore, if an order is confirmed using a payment method not directly linked to a bank account, the order confirmation will be rejected due to the inability to execute the actual payment."</h3>
+    <script src="js/cart_script.js"></script>
+</body>
+</html>

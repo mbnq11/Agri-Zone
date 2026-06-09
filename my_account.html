@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account</title>
+    <link rel="stylesheet" href="css/my-account.css">
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            fetch("my_account.php") // جلب بيانات المستخدم من PHP
+                .then(response => response.json())
+                .then(data => {
+                    if (data.username) {
+                        document.getElementById("username").textContent = data.username;
+                        document.getElementById("email").textContent = data.email;
+                        const userType = data.user_type;
+                        document.getElementById("user_type").textContent = userType === "farmer" ? "Farmer" : "Client";
+                        document.getElementById("created_at").textContent = data.created_at; // ADD THIS LINE
+
+                        // تعديل قائمة التنقل بناءً على نوع المستخدم
+                        const navUl = document.querySelector(".footer-nav ul");
+                        navUl.innerHTML = ''; // مسح القائمة الموجودة
+
+                        const homeLi = document.createElement("li");
+                        const homeLink = document.createElement("a");
+                        homeLink.textContent = "Home";
+
+                        if (userType === "farmer") {
+                            homeLink.href = "farmer.html";
+                        } else if (userType === "client") {
+                            homeLink.href = "client.html";
+                        }
+
+                        homeLi.appendChild(homeLink);
+                        navUl.appendChild(homeLi);
+                    } else {
+                        window.location.href = "login.html"; // إعادة التوجيه عند عدم تسجيل الدخول
+                    }
+                })
+                .catch(error => {
+                    console.error("Error fetching data:", error);
+                    window.location.href = "login.html"; // إعادة التوجيه عند حدوث خطأ
+                });
+        });
+    </script>
+</head>
+<body class="account-page">
+
+    <header class="header">
+        <div class="logo-container">
+            <img src="images/logo.png" alt="AgriZone Logo" class="logo">
+        </div>
+        <h1>My Account</h1>
+    </header>
+
+    <section id="account-info">
+        <p><strong>Username:</strong> <span id="username">...</span></p>
+        <p><strong>Email:</strong> <span id="email">...</span></p>
+        <p><strong>User Type:</strong> <span id="user_type">...</span></p>
+        <p><strong>Created At:</strong> <span id="created_at">...</span></p>
+    </section>
+
+    <nav class="footer-nav">
+        <ul>
+            <li><a href="#">Home</a></li> </ul>
+    </nav>
+
+    <script>
+        document.getElementById("logout").addEventListener("click", function(event) {
+            event.preventDefault(); // منع التنقل المباشر
+            fetch("logout.php") // استدعاء ملف تسجيل الخروج
+                .then(() => {
+                    window.location.href = "login.html"; // إعادة التوجيه إلى صفحة تسجيل الدخول
+                })
+                .catch(error => console.error("Logout failed:", error));
+        });
+    </script>
+
+</body>
+</html>

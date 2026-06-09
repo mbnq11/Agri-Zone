@@ -1,0 +1,3 @@
+C:\xampp\htdocs\agrizone
+
+http://localhost/phpmyadmin/

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Order of Client </title>
+    <link rel="stylesheet" href="css/client+farmer.css">
+
+</head>
+<body class="client-page">
+
+    <header class="main-header">
+        <div class="header-content">
+            <div class="logo-container">
+                <img src="images/logo.png" alt="AgriZone Logo" class="logo">
+            </div>
+            <nav class="main-nav">
+                <ul>
+                  <a href="farmer.html">Home</a>
+                  <a href="messages-farmer.html"> messages of client</a>
+                  <a href="profile-farmer.html">  My Account</a>
+
+                     
+                           
+                        </div>
+                
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+  <main>
+    <table>
+      <thead>
+        <tr>
+          <th>Order ID</th>
+          <th>Date</th>
+          <th>Customer</th>
+          <th>Products</th>
+          <th>Total</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="orders-table-body">
+        </tbody>
+    </table>
+  </main>
+
+  <footer>
+    <a href="farmer.html">Back to Dashboard</a>
+  </footer>
+
+  <script src="main.js"></script>
+  <script>
+    // JavaScript code to fetch and display orders
+    fetch('/api/orders')
+      .then(response => response.json())
+      .then(orders => {
+        // Update the orders table
+      });
+  </script>
+</body>
+</html>

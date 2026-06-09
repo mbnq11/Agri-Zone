@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Cart & Orders</title>
+    <link rel="stylesheet" href="css/client+farmer.css">
+    <style>
+        /* تصميم إضافي لصفحة السلة والطلبات المدمجة */
+        #combined-container {
+            padding: 20px;
+            max-width: 960px;
+            margin: 20px auto;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            color: #333;
+        }
+
+        #combined-container h2 {
+            color: #28a745;
+            border-bottom: 2px solid #28a745;
+            padding-bottom: 0.5em;
+            margin-bottom: 1em;
+        }
+
+        .tab-buttons {
+            display: flex;
+            gap: 1em;
+            margin-bottom: 1em;
+            justify-content: center;
+        }
+
+        .tab-buttons button {
+            background-color: #f8f9fa;
+            color: #333;
+            border: 1px solid #ddd;
+            padding: 0.5em 1em;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background-color 0.3s ease;
+        }
+
+        .tab-buttons button.active {
+            background-color: #28a745;
+            color: white;
+            border-color: #28a745;
+        }
+
+        .tab-buttons button:hover {
+            background-color: #e9ecef;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 1em 0;
+            border-top: 1px solid #eee;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* تصميم قسم السلة */
+        #cart-section {
+            margin-top: 1em;
+        }
+
+        #cart-items {
+            margin-top: 1em;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5em 0;
+            border-bottom: 1px dotted #ccc;
+            margin-bottom: 0.5em;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        #cart-total {
+            font-weight: bold;
+            margin-top: 1em;
+        }
+
+        #checkout-btn {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 0.75em 1.5em;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background-color 0.3s ease;
+            margin-top: 1em;
+        }
+
+        #checkout-btn:hover {
+            background-color: #218838;
+        }
+
+        /* تصميم قسم الطلبات */
+        #orders-section {
+            margin-top: 1em;
+        }
+
+        #order-list {
+            margin-top: 1em;
+        }
+
+        .order-item {
+            padding: 0.5em 0;
+            border-bottom: 1px dotted #ccc;
+            margin-bottom: 0.5em;
+        }
+
+        .order-item:last-child {
+            border-bottom: none;
+        }
+
+        .order-item .order-details {
+            font-size: 0.9em;
+            color: #777;
+        }
+
+        .order-item .order-actions button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 0.5em 1em;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 0.8em;
+            transition: background-color 0.3s ease;
+            margin-right: 0.5em;
+        }
+
+        .order-item .order-actions button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body class="client-page">
+    <header class="main-header">
+        <div class="header-content">
+            <div class="logo-container">
+                <img src="images/logo.png" alt="AgriZone Logo" class="logo">
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="client.html">Home</a></li>
+                    <li><a href="orders-client.html">My Orders</a></li>
+                    <li><a href="messages-client.html">Contact Farmers</a></li>
+                    <li><a href="cart.html" class="active">Cart & Orders</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="my_account.html">My Account</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <section id="combined-container">
+            <h2>My Cart & Orders</h2>
+
+            <div class="tab-buttons">
+                <button id="cart-tab-btn" class="active" onclick="openTab('cart-section')">Shopping Cart</button>
+                <button id="orders-tab-btn" onclick="openTab('orders-section')">My Orders</button>
+            </div>
+
+            <div id="cart-section" class="tab-content active">
+                <h3>Shopping Cart</h3>
+                <div id="cart-items">
+                    <p>Your cart is currently empty.</p>
+                </div>
+                <p id="cart-total">Total: SAR 0.00</p>
+                <button id="checkout-btn" onclick="checkout()">Confirm Order</button>
+            </div>
+
+            <div id="orders-section" class="tab-content">
+                <h3>My Orders</h3>
+                <div id="order-list">
+                    <p>You have no previous orders.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script>
+        function openTab(tabId) {
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+
+            const buttons = document.querySelectorAll('.tab-buttons button');
+            buttons.forEach(button => button.classList.remove('active'));
+            document.getElementById(tabId + '-tab-btn').classList.add('active');
+
+            if (tabId === 'cart-section') {
+                loadCartData();
+            } else if (tabId === 'orders-section') {
+                loadOrdersData();
+            }
+        }
+
+        function checkout() {
+            alert('Proceeding to checkout...');
+            // يمكنك هنا إضافة منطق الإرسال الفعلي للطلب
+        }
+
+        // وظيفة وهمية لإزالة عنصر من السلة
+        function removeItemFromCart(itemId) {
+            alert(`Removing item with ID ${itemId} from cart...`);
+            // يمكنك هنا إضافة منطق إزالة العنصر من السلة وتحديث العرض
+            loadCartData(); // إعادة تحميل بيانات السلة بعد الإزالة
+        }
+
+        // وظيفة لتحميل بيانات السلة وعرضها
+        function loadCartData() {
+            const cartItemsContainer = document.getElementById('cart-items');
+            const cartTotalElement = document.getElementById('cart-total');
+
+            // مثال لبيانات السلة الوهمية - استبدل هذا باستدعاء API حقيقي
+            const cartData = [
+                { id: 1, name: 'Organic Tomatoes', quantity: 2, price: 3.50 },
+                { id: 2, name: 'Fresh Lettuce', quantity: 1, price: 2.00 }
+            ];
+
+            let total = 0;
+            let cartItemsHTML = '';
+
+            if (cartData.length > 0) {
+                cartData.forEach(item => {
+                    const itemTotal = item.quantity * item.price;
+                    total += itemTotal;
+                    cartItemsHTML += `
+                        <div class="cart-item">
+                            <div class="item-info">${item.name} (${item.quantity} x SAR${item.price.toFixed(2)})</div>
+                            <div class="item-actions">
+                                <button onclick="removeItemFromCart(${item.id})">Remove</button>
+                            </div>
+                        </div>
+                    `;
+                });
+            } else {
+                cartItemsHTML = '<p>Your cart is currently empty.</p>';
+            }
+
+            cartItemsContainer.innerHTML = cartItemsHTML;
+            cartTotalElement.textContent = `Total: SAR ${total.toFixed(2)}`;
+        }
+
+        // وظيفة وهمية لعرض تفاصيل الطلب
+        function viewOrderDetails(orderId) {
+            alert(`Viewing details for order ${orderId}...`);
+            // يمكنك هنا إضافة منطق لعرض تفاصيل الطلب
+        }
+
+        // وظيفة لتحميل بيانات الطلبات وعرضها
+        function loadOrdersData() {
+            const orderListContainer = document.getElementById('order-list');
+
+            // مثال لبيانات الطلبات الوهمية - استبدل هذا باستدعاء API حقيقي
+            const ordersData = [
+                { id: 'ORD001', date: '2025-04-05', total: 15.00, status: 'Delivered' },
+                { id: 'ORD002', date: '2025-04-01', total: 25.50, status: 'Processing' }
+            ];
+
+            let ordersHTML = '';
+
+            if (ordersData.length > 0) {
+                ordersData.forEach(order => {
+                    ordersHTML += `
+                        <div class="order-item">
+                            <div>Order ID: ${order.id}</div>
+                            <div class="order-details">Date: ${order.date}, Total: SAR ${order.total.toFixed(2)}, Status: ${order.status}</div>
+                            <div class="order-actions">
+                                <button onclick="viewOrderDetails('${order.id}')">View Details</button>
+                            </div>
+                        </div>
+                    `;
+                });
+            } else {
+                ordersHTML = '<p>You have no previous orders.</p>';
+            }
+
+            orderListContainer.innerHTML = ordersHTML;
+        }
+
+        // تحميل بيانات السلة الأولية عند تحميل الصفحة
+        loadCartData();
+        // تحميل بيانات الطلبات الأولية عند تحميل الصفحة
+        loadOrdersData();
+    </script>
+</body>
+</html>

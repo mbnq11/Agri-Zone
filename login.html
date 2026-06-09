@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <link rel='stylesheet' href='https://use.fontawesome.com/releases/v5.2.0/css/all.css'>
+    <link rel='stylesheet' href='https://use.fontawesome.com/releases/v5.2.0/css/fontawesome.css'>
+    <link rel="stylesheet" href="css/log-in.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="screen">
+            <div class="screen__content">
+                <div class="logo-container">
+                    <img src="images/logo-2.png" alt="Your Logo" class="logo">
+                </div>
+                <form class="login" id="loginForm" action="login.php" method="POST">
+                    <h2>Login</h2>
+                    <div class="login__field">
+                        <i class="login__icon fas fa-user"></i>
+                        <input type="text" class="login__input" placeholder="Username" name="username" required>
+                    </div>
+                    <div class="login__field">
+                        <i class="login__icon fas fa-lock"></i>
+                        <input type="password" class="login__input" placeholder="Password" name="password" required>
+                    </div>
+                    <div class="login__field">
+                        <select class="user-type-select" name="user_type" required>
+                            <option value="">Select User Type</option>
+                            <option value="farmer">Farmer</option>
+                            <option value="client">Client</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="button login__submit">
+                        <span class="button__text">Log In</span>
+                        <i class="button__icon fas fa-chevron-right"></i>
+                    </button>
+                </form>
+                <div class="form-switch">
+                    <span id="registerLink">Create an account</span>
+                    <a href="forgot_password.html">Forgot Password?</a>
+                </div>
+            </div>
+            <div class="screen__background">
+                <span class="screen__background__shape screen__background__shape4"></span>
+                <span class="screen__background__shape screen__background__shape3"></span>
+                <span class="screen__background__shape screen__background__shape2"></span>
+                <span class="screen__background__shape screen__background__shape1"></span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('registerLink').addEventListener('click', () => {
+            window.location.href = 'register.html';
+        });
+    </script>
+</body>
+
+</html>
